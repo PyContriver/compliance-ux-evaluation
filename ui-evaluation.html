@@ -54,6 +54,11 @@
   .stat-card.green .number { color: var(--accent3); }
   .stat-card.purple .number { color: var(--accent4); }
   .stat-card.yellow .number { color: var(--accent5); }
+  a.stat-card {
+    display: block; text-decoration: none; color: inherit;
+  }
+  a.stat-card:hover { border-color: var(--text-muted); }
+  #classes, #by-level h3 { scroll-margin-top: 24px; }
   .section { margin-bottom: 48px; }
   .section h2 {
     font-family: 'Red Hat Display', sans-serif;
@@ -92,6 +97,7 @@
   th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
   tr:last-child td { border-bottom: none; }
   td { font-size: 0.9rem; }
+  td a { color: var(--accent); }
   .badge {
     display: inline-block; padding: 2px 10px; border-radius: 12px;
     font-size: 0.75rem; font-weight: 600; white-space: nowrap;
@@ -139,38 +145,38 @@
 
 <section class="section">
   <h2>Where the screens land</h2>
-  <p class="desc">A level is the lowest step that can produce the screen. L5 and L6 are called out on the component, not given to the whole page, when only a color or a chart is extra.</p>
+  <p class="desc">A level is the lowest step that can produce the screen as drawn. A label that keeps its own color is L5. Overview is L6 because of the chart.</p>
   <div class="summary-grid">
-    <div class="stat-card blue">
-      <div class="number">L1</div>
-      <div class="label">3 stock templates</div>
-      <div class="explainer">Assessment, verification, and remediation already open a software template.</div>
-    </div>
-    <div class="stat-card green">
-      <div class="number">L2</div>
-      <div class="label">Nothing</div>
-      <div class="explainer">No screen is a swap of one nested stock component.</div>
-    </div>
-    <div class="stat-card purple">
+    <a class="stat-card yellow" href="#level-l5">
+      <div class="number">L5</div>
+      <div class="label">Policies, baselines, scan history, plans, profiles</div>
+      <div class="explainer">Needs attention, Meets requirements, Completed, High, Medium, Baseline drift, and Update available keep their own colors. Policy detail and the three run views are L5 too.</div>
+    </a>
+    <a class="stat-card purple" href="#level-l4">
       <div class="number">L4</div>
-      <div class="label">11 composed views</div>
-      <div class="explainer">Header, tabs, tables, cards, dialogs, and description lists from Backstage UI.</div>
-    </div>
-    <div class="stat-card orange">
-      <div class="number">11</div>
-      <div class="label">CSS treatments</div>
-      <div class="explainer">Rails, purple banners, and a pill color per label. Copying them is L5.</div>
-    </div>
-    <div class="stat-card yellow">
-      <div class="number">L6</div>
-      <div class="label">1 chart</div>
-      <div class="explainer">The overview trend. Backstage UI has no line chart.</div>
-    </div>
-    <div class="stat-card blue">
+      <div class="label">Connect a profile</div>
+      <div class="explainer">A card, a description list, and buttons. Remediation says Available as plain text. There is no colored status label on this panel.</div>
+    </a>
+    <a class="stat-card blue" href="#level-l3">
       <div class="number">L3</div>
-      <div class="label">Inventories</div>
-      <div class="explainer">A column or filter on the inventory list that already exists.</div>
-    </div>
+      <div class="label">Inventories and the three launches</div>
+      <div class="explainer">Inventories adds columns on the inventory list. The launches keep the scaffolder shell. The dropdowns are plugin fields.</div>
+    </a>
+    <a class="stat-card yellow" href="#level-l6">
+      <div class="number">L6</div>
+      <div class="label">Overview chart</div>
+      <div class="explainer">The overview trend. Backstage UI has no line chart. The launch dropdowns are Material UI selects.</div>
+    </a>
+    <a class="stat-card orange" href="#classes">
+      <div class="number">9</div>
+      <div class="label">Custom CSS classes</div>
+      <div class="explainer">Five structural classes, plus four label colors. A color shared by several labels counts once.</div>
+    </a>
+    <a class="stat-card green" href="#level-l1">
+      <div class="number">L1</div>
+      <div class="label">No stock page</div>
+      <div class="explainer">Nothing is a stock page used as-is. L2 is empty too.</div>
+    </a>
   </div>
 </section>
 
@@ -178,20 +184,20 @@
   <h2>Read this first</h2>
   <div class="insight-grid">
     <article class="insight-card">
-      <h3>The plugin page is L4</h3>
-      <p>Backstage and Red Hat Developer Hub have no compliance page. A catalog index does not show a profile paired with an inventory, a pass rate, or a baseline. The Compliance area is a page we compose.</p>
+      <h3>Label colors make the lists L5</h3>
+      <p>Policies, baselines, scan history, plans, and profiles are tables and filters. Needs attention, Meets requirements, Completed, and Update available keep their own colors, so those pages are L5. Connect a profile has none of those labels.</p>
     </article>
     <article class="insight-card">
-      <h3>Three launches stay stock</h3>
-      <p>Launch assessment, run verification, and launch remediation leave Compliance and open a scaffolder template. That is L1. The portal carries the template, not a second wizard.</p>
+      <h3>The launches are not stock dropdowns</h3>
+      <p>Assessment, verification, and remediation open a scaffolder template. Next, Review, and Cancel are stock. Compliance profile calls <code>/api/compliance/controller/job-templates</code>. AAP inventory and the machine credential use scaffolder autocomplete on <code>aap-api</code>. Saved remediation calls <code>/api/compliance/remediation-profiles</code>. Those pickers are Material UI selects.</p>
     </article>
     <article class="insight-card">
-      <h3>Color is the L5 decision</h3>
-      <p>The run views work with stock status variants: success, warning, danger, info, neutral. A separate hex for Needs attention, High, New, Resurfaced, and Fixed is a stylesheet this plugin would keep.</p>
+      <h3>Nine custom classes</h3>
+      <p>Five structural classes: gold rail, green rail, red rail, purple banner, and the purple New pill. Four label colors, each counted once. Meets requirements, Completed, Active baseline, Ready, Applied successfully, and Fixed share the green status class. Needs attention, Resurfaced, and Baseline drift share the orange status class. Needs review, Update available, and Medium share the amber status class. High is the red severity class. Gray labels such as No result, Not configured, Active, and Unchanged add no class.</p>
     </article>
     <article class="insight-card">
       <h3>One component is L6</h3>
-      <p>The overview trend chart cannot be built from Backstage UI primitives. Drop it and Overview stays L4. Keep it and the plugin owns a chart across upgrades.</p>
+      <p>The overview trend chart cannot be built from Backstage UI primitives. Drop it and Overview is still L5, because the gold and red rails remain. Drop the rails too and Overview is L4.</p>
     </article>
   </div>
 </section>
@@ -201,29 +207,127 @@
   <p class="desc">Count of views, not of screenshots. Several shots are the same view with another tab selected.</p>
   <div class="bar-chart">
     <div class="bar-row"><div class="bar-label">L0 Config</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#8b949e">1</div></div></div>
-    <div class="bar-row"><div class="bar-label">L1 Stock page</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:#3fb950">3</div></div></div>
+    <div class="bar-row"><div class="bar-label">L1 Stock page</div><div class="bar-track"><div class="bar-fill" style="width:4%;background:#30363d">0</div></div></div>
     <div class="bar-row"><div class="bar-label">L2 Nested swap</div><div class="bar-track"><div class="bar-fill" style="width:4%;background:#30363d">0</div></div></div>
-    <div class="bar-row"><div class="bar-label">L3 Extension</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#58a6ff">1</div></div></div>
-    <div class="bar-row"><div class="bar-label">L4 Composed page</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#d2a8ff">11</div></div></div>
-    <div class="bar-row"><div class="bar-label">L6 Custom component</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#f78166">1</div></div></div>
+    <div class="bar-row"><div class="bar-label">L3 Extension</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:#58a6ff">4</div></div></div>
+    <div class="bar-row"><div class="bar-label">L4 Composed page</div><div class="bar-track"><div class="bar-fill" style="width:11%;background:#d2a8ff">1</div></div></div>
+    <div class="bar-row"><div class="bar-label">L5 Custom class</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#e3b341">9</div></div></div>
+    <div class="bar-row"><div class="bar-label">L6 Custom component</div><div class="bar-track"><div class="bar-fill" style="width:17%;background:#f78166">1</div></div></div>
   </div>
   <table>
     <thead><tr><th>Level</th><th>Meaning</th><th>What landed here</th></tr></thead>
     <tbody>
       <tr><td><span class="badge badge-blue">L0</span></td><td>Config only</td><td>The Compliance item in the sidebar. Shot <code>01</code>.</td></tr>
-      <tr><td><span class="badge badge-green">L1</span></td><td>A stock page, used as-is</td><td><code>compliance-assessment</code>, <code>compliance-verification</code>, <code>compliance-remediation</code>. Shots <code>05</code>, <code>09</code>, <code>11</code>, <code>25</code>, <code>30</code>, <code>34</code>.</td></tr>
+      <tr><td><span class="badge badge-green">L1</span></td><td>A stock page, used as-is</td><td>None. The launch templates are the scaffolder shell with plugin dropdowns.</td></tr>
       <tr><td><span class="badge badge-blue">L2</span></td><td>Swap one nested stock component</td><td>None. No stock row becomes a findings table or a comparison.</td></tr>
-      <tr><td><span class="badge badge-blue">L3</span></td><td>Contribute to a stock surface</td><td>Settings → Inventories. Environment, host count, and profiles in scope belong on the inventory list that already exists. Shot <code>14</code>.</td></tr>
-      <tr><td><span class="badge badge-purple">L4</span></td><td>A page of Backstage UI primitives</td><td>Overview cards and tables, Policies, policy detail, each run, baselines, scan history, remediation plans, profiles, Connect a profile.</td></tr>
-      <tr><td><span class="badge badge-yellow">L5</span></td><td>CSS or theme override</td><td>Not a whole screen. The eleven treatments in the next table, if the mock colors are kept.</td></tr>
-      <tr><td><span class="badge badge-orange">L6</span></td><td>A handwritten component</td><td>The overview trend chart. Shots <code>02</code>–<code>04</code>.</td></tr>
+      <tr><td><span class="badge badge-blue">L3</span></td><td>Contribute to a stock surface</td><td>Settings → Inventories, shot <code>14</code>. The three launch forms, shots <code>05</code>, <code>09</code>, <code>11</code>, <code>25</code>, <code>30</code>, <code>34</code>: stock scaffolder, custom fields.</td></tr>
+      <tr><td><span class="badge badge-purple">L4</span></td><td>A page of Backstage UI primitives, with no custom class</td><td>Connect a profile. Shot <code>35</code>.</td></tr>
+      <tr><td><span class="badge badge-yellow">L5</span></td><td>That page plus a custom class, including a label color</td><td>Policies, baselines, scan history, remediation plans, and profiles, because Needs attention, Meets requirements, Completed, High, Medium, Baseline drift, and Update available keep their own colors. Policy detail, the assessment run, the verification run, and the remediation run, for those labels and for the rails, the purple banner, and the purple New pill.</td></tr>
+      <tr><td><span class="badge badge-orange">L6</span></td><td>A handwritten component</td><td>Overview, because of the trend chart. Shots <code>02</code>–<code>04</code>. The launch dropdowns are Material UI selects: <code>ComplianceProfilePicker</code>, <code>AAPResourcePicker</code>, and <code>ComplianceRemediationPicker</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="by-level">
+  <h2>Components that flag each level</h2>
+  <p class="desc">One table per level. The last column is only the components that put the page at that level. A page can appear twice when one component is higher than the rest. Overview is L6 because of the chart, and its rails are listed under L5. The launch forms are L3 as a stock scaffolder with plugin fields, and those dropdowns are listed again under L6.</p>
+
+  <h3 id="level-l0">L0 · Config</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L0</th></tr></thead>
+    <tbody>
+      <tr><td>Sidebar</td><td>01</td><td>The Compliance nav item. The page it opens is scored on its own components.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l1">L1 · Stock page, used as-is</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L1</th></tr></thead>
+    <tbody>
+      <tr><td>None</td><td></td><td>No Compliance screen is a stock page left unchanged. The launch forms keep the scaffolder shell and replace the dropdowns.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l2">L2 · Swap one nested stock component</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L2</th></tr></thead>
+    <tbody>
+      <tr><td>None</td><td></td><td>No stock row is swapped for a findings table, a comparison, or a plan.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l3">L3 · Contribute into a stock surface</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L3</th></tr></thead>
+    <tbody>
+      <tr><td>Settings → Inventories</td><td>14</td><td>Environment filter, host count, profiles in scope, and organization, added onto the inventory list that already exists.</td></tr>
+      <tr><td>Launch assessment</td><td>05, 30</td><td>Compliance profile and AAP inventory, contributed into the stock scaffolder. Next, Review, and Cancel stay stock. The selects themselves are L6.</td></tr>
+      <tr><td>Launch verification</td><td>09, 25</td><td>The same two fields, Compliance profile and AAP inventory, on the verification template.</td></tr>
+      <tr><td>Launch remediation</td><td>11, 34</td><td>Saved remediation, contributed into the stock scaffolder. Hosts stays a stock text field.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l4">L4 · New page from stock primitives, no custom color</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L4</th></tr></thead>
+    <tbody>
+      <tr><td>Connect a profile</td><td>35</td><td>Profile card. Description list: Platform, Source, Remediation, Default credential. Remediation reads Available as plain text. Buttons: Select standard, Create compliance profile, Use another execution environment, Cancel.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l5">L5 · Custom color or custom class</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L5</th></tr></thead>
+    <tbody>
+      <tr><td>Policies</td><td>06, 18, 19</td><td>Green status pill: Meets requirements, Active baseline. Orange status pill: Needs attention. Amber status pill: Needs review. No result and Not configured are gray and add no class.</td></tr>
+      <tr><td>Baselines</td><td>07</td><td>The same green and amber status pills as the Policies baseline column.</td></tr>
+      <tr><td>Scan history</td><td>08</td><td>Green status pill: Completed, Meets requirements. Orange status pill: Needs attention.</td></tr>
+      <tr><td>Remediation plans</td><td>10, 31–33</td><td>Green status pill and orange status pill on plan status and on Activity results.</td></tr>
+      <tr><td>Settings → Profiles</td><td>12, 13</td><td>Green status pill: Ready. Amber status pill: Update available. Assessment only is gray and adds no class.</td></tr>
+      <tr><td>Policy detail</td><td>26–29</td><td>Green stat rail on pass rate. Green and orange status pills on Runs. Green and amber status pills on the Baseline tab.</td></tr>
+      <tr><td>Assessment run</td><td>15–17, 36, 37</td><td>Orange status pill: Needs attention, Baseline drift, Resurfaced. Amber status pill: Medium. Red severity pill: High. Purple New pill. Purple banner on historical assessment and on build mode. Active and the gray impact tags add no class.</td></tr>
+      <tr><td>Verification run</td><td>20–23</td><td>Green status pill: Meets requirements, Fixed. Green stat rail on pass rate. Red stat rails on New and Resurfaced. Orange status pill: Resurfaced. Purple New pill on the change column. Unchanged is gray and adds no class.</td></tr>
+      <tr><td>Remediation run</td><td>24</td><td>Green status pill: Completed, Applied successfully. Green stat rails on Rules applied and Hosts remediated. Purple banner: verification scan required.</td></tr>
+      <tr><td>Overview</td><td>02–04</td><td>Gold stat rail on compliance pass rate. Red stat rails on profiles needing attention and failed checks. The chart is L6, so the page is L6.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="level-l6">L6 · Handwritten component</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Shots</th><th>Components that flag L6</th></tr></thead>
+    <tbody>
+      <tr><td>Overview</td><td>02–04</td><td>The posture trend chart. Backstage UI has no line chart.</td></tr>
+      <tr><td>Launch assessment, verification, and remediation</td><td>05, 09, 11, 25, 30, 34</td><td>Material UI selects: <code>ComplianceProfilePicker</code> for the compliance profile, <code>AAPResourcePicker</code> for inventory and the machine credential, <code>ComplianceRemediationPicker</code> for saved remediation.</td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="section">
-  <h2>Components that need more CSS</h2>
-  <p class="desc">These are the only pieces that miss the mock unless we style them. Everywhere else, a stock primitive is enough. Theme token means a stock status or alert: success, warning, danger, info, neutral.</p>
+  <h2 id="classes">Custom CSS classes</h2>
+  <p class="desc">Nine classes cover every L5 flag. The first five are structural. The last four are label colors, and every label in the L5 table uses one of those four. A color reused on another label counts as one class. Gray labels add no class.</p>
+  <table>
+    <thead><tr><th>Class</th><th>Component</th><th>Where it is used</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="1">Gold stat rail</td><td>Compliance pass rate</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview">Overview (02)</a></td></tr>
+      <tr><td rowspan="4">Green stat rail</td><td>Pass rate</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=mock-verification-run-stig-tailored&amp;policyRunType=Verification&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-stig-002&amp;runStatus=Completed&amp;runResult=Meets+requirements">Verification run (20)</a></td></tr>
+      <tr><td>Rules applied</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&amp;policyInventoryId=production-linux&amp;policyRunId=mock-remediation-run-rhel9&amp;policyRunType=Remediation&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-cis-l1-001&amp;runStatus=Completed&amp;runResult=Applied+successfully">Remediation run (24)</a></td></tr>
+      <tr><td>Hosts remediated</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&amp;policyInventoryId=production-linux&amp;policyRunId=mock-remediation-run-rhel9&amp;policyRunType=Remediation&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-cis-l1-001&amp;runStatus=Completed&amp;runResult=Applied+successfully">Remediation run (24)</a></td></tr>
+      <tr><td>Pass rate</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&amp;policyInventoryId=production-linux&amp;policyDetailTab=overview">Policy detail (27)</a></td></tr>
+      <tr><td rowspan="4">Red stat rail</td><td>Profiles needing attention</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview">Overview (02)</a></td></tr>
+      <tr><td>Failed checks</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview">Overview (02)</a></td></tr>
+      <tr><td>New</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=mock-verification-run-stig-tailored&amp;policyRunType=Verification&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-stig-002&amp;runStatus=Completed&amp;runResult=Meets+requirements">Verification run (20)</a></td></tr>
+      <tr><td>Resurfaced</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=mock-verification-run-stig-tailored&amp;policyRunType=Verification&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-stig-002&amp;runStatus=Completed&amp;runResult=Meets+requirements">Verification run (20)</a></td></tr>
+      <tr><td rowspan="3">Purple banner</td><td>Historical assessment</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (17)</a></td></tr>
+      <tr><td>Build mode</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (37)</a>. Open Build remediation plan on that view</td></tr>
+      <tr><td>Verification scan required</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&amp;policyInventoryId=production-linux&amp;policyRunId=mock-remediation-run-rhel9&amp;policyRunType=Remediation&amp;policyRunTab=overview&amp;policySourceScanId=scan-rhel9-cis-l1-001&amp;runStatus=Completed&amp;runResult=Applied+successfully">Remediation run (24)</a></td></tr>
+      <tr><td>Purple New pill</td><td>Finding state New</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (17)</a>. No stock status is purple</td></tr>
+      <tr><td>Green status pill</td><td>Meets requirements, Completed, Active baseline, Ready, Applied successfully, Fixed</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies">Policies (06)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/scan-history">Scan history (08)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings">Profiles (12)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations">Remediation plans (10)</a></td></tr>
+      <tr><td>Orange status pill</td><td>Needs attention, Resurfaced, Baseline drift</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies">Policies (06)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (17)</a></td></tr>
+      <tr><td>Amber status pill</td><td>Needs review, Update available, Medium</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies">Policies (06)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings">Profiles (12)</a>, <a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (17)</a></td></tr>
+      <tr><td>Red severity pill</td><td>High</td><td><a target="_blank" rel="noopener" href="https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&amp;policyInventoryId=staging-linux&amp;policyRunId=scan-rhel9-stig-002&amp;policyRunType=Assessment&amp;policyRunTab=findings">Assessment findings (17)</a></td></tr>
+    </tbody>
+  </table>
+  <p class="desc">Same nine classes, written as what to ship. A gray neutral label is not one of the nine.</p>
   <table>
     <thead>
       <tr><th>Component</th><th>Where</th><th>What the mock draws</th><th>If we copy it</th><th>Ship this instead</th></tr>
@@ -273,8 +377,8 @@
       </tr>
       <tr>
         <td>Result and status chips</td>
-        <td>Every run header, Policies, scan history, plan activity</td>
-        <td>A different green or orange per label</td>
+        <td>Policies, scan history, plans, profiles, run headers, findings</td>
+        <td>Four classes: green status, orange status, amber status, red severity. Several labels share each color</td>
         <td><span class="badge badge-yellow">L5</span></td>
         <td>Map onto success, warning, and danger.</td>
       </tr>
@@ -311,10 +415,10 @@
 </section>
 
 <section class="section" id="assessment">
-  <h2>Assessment run <span class="badge badge-purple">L4</span></h2>
-  <p class="desc">Shots 15–17, 36, and 37. Example: RHEL 9 DISA STIG on Staging Linux, run A-004. Build mode is the same findings table with checkboxes. It does not get its own route.</p>
+  <h2>Assessment run <span class="badge badge-yellow">L5</span></h2>
+  <p class="desc">Shots 15–17, 36, and 37. Level L5. Example: RHEL 9 DISA STIG on Staging Linux, run A-004. The purple banner, the purple New pill, and the status pills are the classes. Build mode is the same findings table with checkboxes. It does not get its own route.</p>
   <img class="shot" alt="Assessment findings with severity, impact tags, and finding state" src="snapshots/17-family-compliance-policies-run-Assessment-Scan-details-Findings.png" />
-  <p class="caption">Shot 17. Findings tab. The purple banner, the High pill, and the stacked impact tags are the CSS.</p>
+  <p class="caption">Shot 17. Findings tab. Purple banner, red severity pill on High, amber status pill on Medium, orange status pill on Baseline drift and Resurfaced, purple New pill.</p>
   <img class="shot" alt="Build mode on the findings table" src="snapshots/37-build-remediation-plan.png" />
   <p class="caption">Shot 37. Build mode. Checkboxes are stock. The second purple banner is the same L5 outline.</p>
   <table>
@@ -324,20 +428,20 @@
       <tr><td>Run title</td><td>15</td><td>Heading</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Export report, Back to runs</td><td>15</td><td>Button</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Type, Scan type</td><td>15</td><td>Neutral label</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Status Completed, Result Needs attention</td><td>15</td><td>Status</td><td><span class="badge badge-green">Token</span> Orange for every “needs attention” is <span class="badge badge-yellow">L5</span></td></tr>
-      <tr><td>Historical assessment banner</td><td>17</td><td>Alert</td><td><span class="badge badge-yellow">L5</span> Use the stock info alert</td></tr>
+      <tr><td>Status Completed, Result Needs attention</td><td>15</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Green status pill for Completed. Orange status pill for Needs attention</td></tr>
+      <tr><td>Historical assessment banner</td><td>17</td><td>Alert</td><td><span class="badge badge-yellow">L5</span> Purple banner</td></tr>
       <tr><td>Overview / Findings tabs</td><td>17</td><td>Tabs</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Search, state filter, severity filter</td><td>17</td><td>Text field, select</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Expand all / Collapse all</td><td>17</td><td>Button</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Severity High / Medium</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> if the two hues differ</td></tr>
+      <tr><td>Severity High / Medium</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Red severity pill for High. Amber status pill for Medium</td></tr>
       <tr><td>Rule name</td><td>17</td><td>Table cell, link</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Baseline drift, High disruption, Breaks AAP connectivity</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Warning for drift. The rest is text</td></tr>
+      <tr><td>Baseline drift, High disruption, Breaks AAP connectivity</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Orange status pill for Baseline drift. The gray tags add no class</td></tr>
       <tr><td>Host results, pass rate</td><td>17</td><td>Text</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Finding state Active, New, Resurfaced</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Map to neutral, info, warning</td></tr>
+      <tr><td>Finding state Active, New, Resurfaced</td><td>17</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Purple New pill. Orange status pill for Resurfaced. Active is gray</td></tr>
       <tr><td>Expanded rule: check, fix, impact, evidence</td><td>36</td><td>Description list</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Host table</td><td>36</td><td>Table</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Fail on a host</td><td>36</td><td>Status</td><td><span class="badge badge-green">Token</span> danger</td></tr>
-      <tr><td>Build mode banner</td><td>37</td><td>Alert</td><td><span class="badge badge-yellow">L5</span> Same purple outline</td></tr>
+      <tr><td>Build mode banner</td><td>37</td><td>Alert</td><td><span class="badge badge-yellow">L5</span> Purple banner</td></tr>
       <tr><td>Exit build mode, row checkbox, select all</td><td>37</td><td>Button, checkbox</td><td><span class="badge badge-green">Stock</span></td></tr>
     </tbody>
   </table>
@@ -345,27 +449,27 @@
 </section>
 
 <section class="section" id="verification">
-  <h2>Verification run <span class="badge badge-purple">L4</span></h2>
-  <p class="desc">Shots 20–23. The Staging Linux CIS verification in the prototype URL is this layout. Previous result and latest result sit side by side. Replace baseline is a dialog on this view.</p>
+  <h2>Verification run <span class="badge badge-yellow">L5</span></h2>
+  <p class="desc">Shots 20–23. Level L5. The Staging Linux CIS verification in the prototype URL is this layout. The green stat rail, the red stat rails, and the green and orange status pills are the classes. Previous result and latest result sit side by side. Replace baseline is a dialog on this view.</p>
   <img class="shot" alt="Verification comparison with pass-rate rail and changed findings" src="snapshots/20-family-compliance-policies-run-Verification.png" />
-  <p class="caption">Shot 20. The green rail on “+9 percentage points” and the red rails on New and Resurfaced are L5. The two definition lists are stock.</p>
+  <p class="caption">Shot 20. Green stat rail on pass rate, red stat rails on New and Resurfaced, green status pill on Completed, Meets requirements, and Fixed. The two definition lists are stock.</p>
   <img class="shot" alt="Replace baseline dialog" src="snapshots/23-family-compliance-policies-run-Verification-dialog-Replace-baseline.png" />
   <p class="caption">Shot 23. The dialog is stock. The gold and green boxes should be the warning and success alerts.</p>
   <table>
     <thead><tr><th>Component</th><th>Shot</th><th>Primitive</th><th>CSS</th></tr></thead>
     <tbody>
       <tr><td>Type Verification, Scan type Conformant</td><td>20</td><td>Neutral label</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Status Completed, Result Meets requirements</td><td>20</td><td>Status</td><td><span class="badge badge-green">Token</span> A private green is <span class="badge badge-yellow">L5</span></td></tr>
+      <tr><td>Status Completed, Result Meets requirements</td><td>20</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Green status pill</td></tr>
       <tr><td>Export report, Replace baseline, Back to runs</td><td>20</td><td>Button</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Overview / Findings</td><td>20</td><td>Tabs</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Comparison card</td><td>20</td><td>Card</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Pass rate with the green rail</td><td>20</td><td>Text in the card</td><td><span class="badge badge-yellow">L5</span></td></tr>
-      <tr><td>Fixed, with a check</td><td>20</td><td>Status</td><td><span class="badge badge-green">Token</span></td></tr>
-      <tr><td>New and Resurfaced counts, red rail</td><td>20</td><td>Text</td><td><span class="badge badge-yellow">L5</span> The icon is stock</td></tr>
+      <tr><td>Pass rate with the green rail</td><td>20</td><td>Text in the card</td><td><span class="badge badge-yellow">L5</span> Green stat rail. The enlarged “+9” uses that same green</td></tr>
+      <tr><td>Fixed, with a check</td><td>20</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Green status pill</td></tr>
+      <tr><td>New and Resurfaced counts, red rail</td><td>20</td><td>Text</td><td><span class="badge badge-yellow">L5</span> Red stat rail. The icon is stock</td></tr>
       <tr><td>Unchanged count</td><td>20</td><td>Text</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Previous and latest result</td><td>20</td><td>Description list</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Changed findings table</td><td>20</td><td>Table</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Change Fixed / Unchanged</td><td>20</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Use success and neutral</td></tr>
+      <tr><td>Change Fixed / Unchanged</td><td>20</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Green status pill for Fixed. Unchanged is gray</td></tr>
       <tr><td>Findings tab</td><td>22</td><td>Same table as the assessment</td><td>Same notes as that table</td></tr>
       <tr><td>Replace baseline dialog</td><td>23</td><td>Dialog, buttons</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Current baseline will be replaced</td><td>23</td><td>Alert</td><td><span class="badge badge-green">Token</span> warning</td></tr>
@@ -377,46 +481,46 @@
 </section>
 
 <section class="section" id="remediation">
-  <h2>Remediation run <span class="badge badge-purple">L4</span></h2>
-  <p class="desc">Shot 24 is the run. Shot 25 is the follow-up scan, and that destination is L1.</p>
+  <h2>Remediation run <span class="badge badge-yellow">L5</span></h2>
+  <p class="desc">Shot 24 is the run, level L5. The green stat rails, the purple banner, and the green status pill are the classes. Shot 25 is the follow-up scan: an L3 scaffolder page whose dropdowns are L6.</p>
   <img class="shot" alt="Remediation summary with green rails and a verification banner" src="snapshots/24-family-compliance-policies-run-Remediation.png" />
-  <p class="caption">Shot 24. The two green rails are L5. The verification banner should be a stock info alert. Run verification scan opens the template.</p>
+  <p class="caption">Shot 24. Green stat rails on Rules applied and Hosts remediated. Purple banner for verification scan required. Green status pill on Completed and Applied successfully.</p>
   <table>
     <thead><tr><th>Component</th><th>Shot</th><th>Primitive</th><th>CSS</th></tr></thead>
     <tbody>
       <tr><td>Type Remediation</td><td>24</td><td>Neutral label</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Status Completed, Outcome Applied successfully</td><td>24</td><td>Status</td><td><span class="badge badge-green">Token</span></td></tr>
+      <tr><td>Status Completed, Outcome Applied successfully</td><td>24</td><td>Status</td><td><span class="badge badge-yellow">L5</span> Green status pill</td></tr>
       <tr><td>Baseline Not set</td><td>24</td><td>Text</td><td><span class="badge badge-green">Stock</span></td></tr>
       <tr><td>Back to runs, Review affected findings</td><td>24</td><td>Button</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Rules applied, Hosts remediated</td><td>24</td><td>Text</td><td><span class="badge badge-yellow">L5</span> Green rail</td></tr>
+      <tr><td>Rules applied, Hosts remediated</td><td>24</td><td>Text</td><td><span class="badge badge-yellow">L5</span> Green stat rail</td></tr>
       <tr><td>Failed hosts</td><td>24</td><td>Text</td><td><span class="badge badge-green">Stock</span> The mock has no rail here</td></tr>
       <tr><td>Run details: job, environment, started, duration</td><td>24</td><td>Description list</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Verification scan required</td><td>24</td><td>Alert, button</td><td><span class="badge badge-yellow">L5</span> outline. Button goes to the L1 template</td></tr>
+      <tr><td>Verification scan required</td><td>24</td><td>Alert, button</td><td><span class="badge badge-yellow">L5</span> Purple banner. The button opens the verification template</td></tr>
       <tr><td>Host progress sentence</td><td>24</td><td>Text</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Activity table, Outcome Applied</td><td>24</td><td>Table, status</td><td><span class="badge badge-green">Token</span></td></tr>
+      <tr><td>Activity table, Outcome Applied</td><td>24</td><td>Table, status</td><td><span class="badge badge-yellow">L5</span> Green status pill for Applied. The table is stock</td></tr>
       <tr><td>Row expander</td><td>24</td><td>Same evidence block as findings</td><td><span class="badge badge-green">Stock</span></td></tr>
-      <tr><td>Run verification scan page</td><td>25</td><td>Software template</td><td><span class="badge badge-green">L1</span></td></tr>
+      <tr><td>Run verification scan page</td><td>25</td><td>Software template</td><td><span class="badge badge-blue">L3</span> stock scaffolder. The dropdowns are <span class="badge badge-orange">L6</span></td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="section">
   <h2>The rest of Compliance</h2>
-  <p class="desc">Lists and settings. The same reading: stock structure, theme tokens for status, and no new CSS except the overview chart and the stat rails.</p>
+  <p class="desc">Lists and settings, scored with the same nine classes. Label colors are the four status pills. Rails and the purple banner are the structural classes. The overview chart is L6.</p>
   <img class="shot" alt="Compliance overview with posture numbers and the trend chart" src="snapshots/02-tab-Overview.png" />
   <p class="caption">Shot 02. KPI rails are L5. The chart under them is the L6 component.</p>
   <table>
     <thead><tr><th>Screen</th><th>Shots</th><th>Level</th><th>What it is made of</th></tr></thead>
     <tbody>
-      <tr><td>Sidebar</td><td>01</td><td><span class="badge badge-blue">L0</span></td><td>A nav item. The page it opens is the L4 work.</td></tr>
-      <tr><td>Overview</td><td>02–04</td><td><span class="badge badge-purple">L4</span> <span class="badge badge-orange">L6</span></td><td>Launch assessment is a button into the L1 template. Selects are stock. The posture table is stock. The rails are L5. The trend chart is L6.</td></tr>
-      <tr><td>Launch templates</td><td>05, 09, 11, 25, 30, 34</td><td><span class="badge badge-green">L1</span></td><td>Profile, inventory, Next, Review. The GitHubRepoUiField warning is a missing stock field in this preview, not a reason to draw a new field.</td></tr>
-      <tr><td>Policies</td><td>06, 18, 19</td><td><span class="badge badge-purple">L4</span></td><td>One row is a profile plus an inventory. Filters are stock. Posture and baseline status are theme tokens.</td></tr>
-      <tr><td>Policy detail</td><td>26–29</td><td><span class="badge badge-purple">L4</span></td><td>Overview, Runs, and Baseline are tabs. The pass-rate rail matches Overview. Runs is a filtered table. Launch assessment is L1 again.</td></tr>
-      <tr><td>Baselines</td><td>07</td><td><span class="badge badge-purple">L4</span></td><td>The Policies table grouped by baseline. A filter on Policies does this without a second route.</td></tr>
-      <tr><td>Scan history</td><td>08</td><td><span class="badge badge-purple">L4</span></td><td>One run table. Launch a scan is the L1 assessment template.</td></tr>
-      <tr><td>Remediation plans</td><td>10, 31–33</td><td><span class="badge badge-purple">L4</span></td><td>List, Details, Activity. Launch remediation is the L1 template. Status chips are theme tokens.</td></tr>
-      <tr><td>Settings → Profiles</td><td>12, 13</td><td><span class="badge badge-purple">L4</span></td><td>Capability and setup-status filters. “Update available” is a theme token.</td></tr>
+      <tr><td>Sidebar</td><td>01</td><td><span class="badge badge-blue">L0</span></td><td>A nav item. Overview, the page it opens, is L6.</td></tr>
+      <tr><td>Overview</td><td>02–04</td><td><span class="badge badge-orange">L6</span></td><td>Gold stat rail and red stat rails are L5. Needs attention in the posture table is the orange status pill. The trend chart makes the screen L6. Launch assessment opens the scaffolder template.</td></tr>
+      <tr><td>Launch templates</td><td>05, 09, 11, 25, 30, 34</td><td><span class="badge badge-blue">L3</span> <span class="badge badge-orange">L6</span></td><td>Next and Review are the stock scaffolder. Compliance profile calls <code>/api/compliance/controller/job-templates</code>. Inventory and credential use scaffolder autocomplete on <code>aap-api</code>. Saved remediation calls <code>/api/compliance/remediation-profiles</code>. The pickers are Material UI. The preview also warns that <code>GitHubRepoUiField</code> is missing.</td></tr>
+      <tr><td>Policies</td><td>06, 18, 19</td><td><span class="badge badge-yellow">L5</span></td><td>Green status pill for Meets requirements and Active baseline. Orange status pill for Needs attention. Amber status pill for Needs review. Filters and the table are stock.</td></tr>
+      <tr><td>Policy detail</td><td>26–29</td><td><span class="badge badge-yellow">L5</span></td><td>Green stat rail on pass rate. Green and orange status pills on Runs. Green and amber status pills on the Baseline tab. Launch assessment opens the same template.</td></tr>
+      <tr><td>Baselines</td><td>07</td><td><span class="badge badge-yellow">L5</span></td><td>Green status pill and amber status pill, the same labels as the Policies baseline column.</td></tr>
+      <tr><td>Scan history</td><td>08</td><td><span class="badge badge-yellow">L5</span></td><td>Green status pill for Completed and Meets requirements. Orange status pill for Needs attention. Launch a scan opens the assessment template.</td></tr>
+      <tr><td>Remediation plans</td><td>10, 31–33</td><td><span class="badge badge-yellow">L5</span></td><td>Green status pill and orange status pill on plan status and on Activity. Launch remediation opens the remediation template.</td></tr>
+      <tr><td>Settings → Profiles</td><td>12, 13</td><td><span class="badge badge-yellow">L5</span></td><td>Green status pill for Ready. Amber status pill for Update available. Assessment only is gray.</td></tr>
       <tr><td>Connect a profile</td><td>35</td><td><span class="badge badge-purple">L4</span></td><td>One card per discovered profile. Stock card, description list, and buttons. No extra CSS.</td></tr>
       <tr><td>Settings → Inventories</td><td>14</td><td><span class="badge badge-blue">L3</span></td><td>Put environment, host count, and profiles in scope on the inventory surface that already exists.</td></tr>
     </tbody>
@@ -439,9 +543,8 @@
     <article class="insight-card">
       <h3>Only if the mock is signed as drawn</h3>
       <ul>
+        <li>Nine classes. Four label colors: green status, orange status, amber status, red severity. Five structural classes: gold rail, green rail, red rail, purple banner, purple New pill</li>
         <li>One chart component for the overview trend</li>
-        <li>A stylesheet for rails, purple banners, and per-label colors</li>
-        <li>That stylesheet is the L5 carrying cost on top of the L4 views</li>
       </ul>
     </article>
   </div>
