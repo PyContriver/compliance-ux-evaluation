@@ -1,0 +1,365 @@
+{
+  "base": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2",
+  "capturedAt": "2026-12-14T08:32:11.243Z",
+  "families": [
+    "/compliance/overview",
+    "/compliance/policies",
+    "/compliance/baselines",
+    "/compliance/scan-history",
+    "/compliance/remediations",
+    "/compliance/settings",
+    "/compliance/policies|run|Assessment",
+    "/compliance/policies|filter|policyPostureFilter",
+    "/compliance/policies|filter|policyFindingsFilter",
+    "/compliance/policies|run|Verification",
+    "/compliance/policies|run|Remediation",
+    "/compliance/policies|policy",
+    "/compliance/remediations|plan"
+  ],
+  "shots": [
+    {
+      "file": "01-portal-sidebar.png",
+      "label": "portal-sidebar",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/create/templates",
+      "headings": [
+        "Create"
+      ]
+    },
+    {
+      "file": "02-tab-Overview.png",
+      "label": "tab__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "headings": [
+        "Compliance",
+        "Compliance overview",
+        "Overall compliance posture",
+        "Compliance posture",
+        "Compliance trend",
+        "Recent runs"
+      ]
+    },
+    {
+      "file": "03-tab-Overview-Posture-grouping-By-profile.png",
+      "label": "tab__Overview__Posture grouping__By profile",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "headings": [
+        "Compliance",
+        "Compliance overview",
+        "Overall compliance posture",
+        "Compliance posture",
+        "Compliance trend",
+        "Recent runs"
+      ]
+    },
+    {
+      "file": "04-tab-Overview-Posture-grouping-By-inventory.png",
+      "label": "tab__Overview__Posture grouping__By inventory",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "headings": [
+        "Compliance",
+        "Compliance overview",
+        "Overall compliance posture",
+        "Compliance posture",
+        "Compliance trend",
+        "Recent runs"
+      ]
+    },
+    {
+      "file": "05-tab-Overview-action-Launch-assessment.png",
+      "label": "tab__Overview__action__Launch assessment",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview&localMockFilter=assessment",
+      "headings": [
+        "Run a compliance assessment"
+      ]
+    },
+    {
+      "file": "06-tab-Policies.png",
+      "label": "tab__Policies",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ]
+    },
+    {
+      "file": "07-tab-Baselines.png",
+      "label": "tab__Baselines",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/baselines",
+      "headings": [
+        "Compliance",
+        "Baselines"
+      ]
+    },
+    {
+      "file": "08-tab-Scan-history.png",
+      "label": "tab__Scan history",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/scan-history",
+      "headings": [
+        "Compliance",
+        "Scan history"
+      ]
+    },
+    {
+      "file": "09-tab-Scan-history-action-Launch-a-scan.png",
+      "label": "tab__Scan history__action__Launch a scan",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview&localMockFilter=assessment",
+      "headings": [
+        "Run a compliance assessment"
+      ]
+    },
+    {
+      "file": "10-tab-Remediations.png",
+      "label": "tab__Remediations",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations",
+      "headings": [
+        "Compliance",
+        "Remediation plans"
+      ]
+    },
+    {
+      "file": "11-tab-Remediations-action-Launch-remediation.png",
+      "label": "tab__Remediations__action__Launch remediation",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-remediation?returnTo=%2Fcompliance%2Fremediations%3FplanId%3Dmock-remediation-plan-rhel9&localMockFilter=remediation&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "headings": [
+        "Create a remediation plan"
+      ]
+    },
+    {
+      "file": "12-tab-Settings.png",
+      "label": "tab__Settings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Profiles"
+      ]
+    },
+    {
+      "file": "13-tab-Settings-Compliance-settings-Profiles.png",
+      "label": "tab__Settings__Compliance settings__Profiles",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Profiles"
+      ]
+    },
+    {
+      "file": "14-tab-Settings-Compliance-settings-Inventories.png",
+      "label": "tab__Settings__Compliance settings__Inventories",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings?settingsTab=inventories",
+      "headings": [
+        "Compliance",
+        "Inventories"
+      ]
+    },
+    {
+      "file": "15-family-compliance-policies-run-Assessment.png",
+      "label": "family__/compliance/policies|run|Assessment",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Scan details",
+        "Scan summary"
+      ]
+    },
+    {
+      "file": "16-family-compliance-policies-run-Assessment-Scan-details-Overview.png",
+      "label": "family__/compliance/policies|run|Assessment__Scan details__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Scan details",
+        "Scan summary"
+      ]
+    },
+    {
+      "file": "17-family-compliance-policies-run-Assessment-Scan-details-Findings.png",
+      "label": "family__/compliance/policies|run|Assessment__Scan details__Findings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=findings",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Findings"
+      ]
+    },
+    {
+      "file": "18-family-compliance-policies-filter-policyPostureFilter.png",
+      "label": "family__/compliance/policies|filter|policyPostureFilter",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyPostureFilter=Needs%20attention",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ]
+    },
+    {
+      "file": "19-family-compliance-policies-filter-policyFindingsFilter.png",
+      "label": "family__/compliance/policies|filter|policyFindingsFilter",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyFindingsFilter=open",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ]
+    },
+    {
+      "file": "20-family-compliance-policies-run-Verification.png",
+      "label": "family__/compliance/policies|run|Verification",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Scan result comparison",
+        "Changed findings"
+      ]
+    },
+    {
+      "file": "21-family-compliance-policies-run-Verification-Scan-details-Overview.png",
+      "label": "family__/compliance/policies|run|Verification__Scan details__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Scan result comparison",
+        "Changed findings"
+      ]
+    },
+    {
+      "file": "22-family-compliance-policies-run-Verification-Scan-details-Findings.png",
+      "label": "family__/compliance/policies|run|Verification__Scan details__Findings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Evaluated controls"
+      ]
+    },
+    {
+      "file": "23-family-compliance-policies-run-Verification-dialog-Replace-baseline.png",
+      "label": "family__/compliance/policies|run|Verification__dialog__Replace baseline",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Evaluated controls",
+        "Replace baseline?"
+      ]
+    },
+    {
+      "file": "24-family-compliance-policies-run-Remediation.png",
+      "label": "family__/compliance/policies|run|Remediation",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyRunId=mock-remediation-run-rhel9&policyRunType=Remediation&policyRunTab=overview&policySourceScanId=scan-rhel9-cis-l1-001&runStatus=Completed&runResult=Applied+successfully",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Remediation summary",
+        "Run details",
+        "Host progress",
+        "Remediation activity"
+      ]
+    },
+    {
+      "file": "25-family-compliance-policies-run-Remediation-action-Run-verification-scan.png",
+      "label": "family__/compliance/policies|run|Remediation__action__Run verification scan",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-verification?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview%26policyProfileId%3Drhel9-cis-l1%26policyInventoryId%3Dproduction-linux&localMockFilter=verification&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "headings": [
+        "Run a verification scan"
+      ]
+    },
+    {
+      "file": "26-family-compliance-policies-policy.png",
+      "label": "family__/compliance/policies|policy",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Current compliance posture",
+        "Policy scope and execution",
+        "Baseline",
+        "Runs"
+      ]
+    },
+    {
+      "file": "27-family-compliance-policies-policy-Policy-detail-sections-Overview.png",
+      "label": "family__/compliance/policies|policy__Policy detail sections__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Current compliance posture",
+        "Policy scope and execution",
+        "Baseline",
+        "Runs"
+      ]
+    },
+    {
+      "file": "28-family-compliance-policies-policy-Policy-detail-sections-Runs.png",
+      "label": "family__/compliance/policies|policy__Policy detail sections__Runs",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Runs"
+      ]
+    },
+    {
+      "file": "29-family-compliance-policies-policy-Policy-detail-sections-Baseline.png",
+      "label": "family__/compliance/policies|policy__Policy detail sections__Baseline",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Baseline details",
+        "Baseline definition and differences",
+        "Version history"
+      ]
+    },
+    {
+      "file": "30-family-compliance-policies-policy-action-Launch-assessment.png",
+      "label": "family__/compliance/policies|policy__action__Launch assessment",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview%26policyProfileId%3Drhel9-cis-l1%26policyInventoryId%3Dproduction-linux&localMockFilter=assessment&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "headings": [
+        "Run a compliance assessment"
+      ]
+    },
+    {
+      "file": "31-family-compliance-remediations-plan.png",
+      "label": "family__/compliance/remediations|plan",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Plan details",
+        "Selected findings"
+      ]
+    },
+    {
+      "file": "32-family-compliance-remediations-plan-Remediation-plan-details-Details.png",
+      "label": "family__/compliance/remediations|plan__Remediation plan details__Details",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Plan details",
+        "Selected findings"
+      ]
+    },
+    {
+      "file": "33-family-compliance-remediations-plan-Remediation-plan-details-Activity.png",
+      "label": "family__/compliance/remediations|plan__Remediation plan details__Activity",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Execution history"
+      ]
+    },
+    {
+      "file": "34-family-compliance-remediations-plan-action-Launch-remediation.png",
+      "label": "family__/compliance/remediations|plan__action__Launch remediation",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-remediation?returnTo=%2Fcompliance%2Fremediations%3FplanId%3Dmock-remediation-plan-rhel9&localMockFilter=remediation&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "headings": [
+        "Create a remediation plan"
+      ]
+    }
+  ]
+}

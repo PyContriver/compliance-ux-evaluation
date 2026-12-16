@@ -1,0 +1,11 @@
+{
+  "name": "ux-eval",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "evaluate": "node evaluate.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
