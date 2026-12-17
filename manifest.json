@@ -1,12 +1,35 @@
 {
-  "base": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2",
-  "capturedAt": "2026-12-14T08:32:11.243Z",
+  "base": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh",
+  "capturedAt": "2026-12-17T10:51:48.915Z",
+  "scoredAt": "2026-12-17T10:52:56.205Z",
+  "summary": {
+    "classCount": 6,
+    "classes": [
+      "Gold stat rail",
+      "Red stat rail",
+      "Orange status pill",
+      "Green status pill",
+      "Amber status pill",
+      "Green stat rail"
+    ],
+    "counts": {
+      "L0": 1,
+      "L1": 0,
+      "L2": 0,
+      "L3": 4,
+      "L4": 3,
+      "L5": 16,
+      "L6": 4
+    },
+    "views": 23
+  },
   "families": [
     "/compliance/overview",
+    "/compliance/inventories",
     "/compliance/policies",
-    "/compliance/baselines",
     "/compliance/scan-history",
     "/compliance/remediations",
+    "/compliance/baselines",
     "/compliance/settings",
     "/compliance/policies|run|Assessment",
     "/compliance/policies|filter|policyPostureFilter",
@@ -14,21 +37,33 @@
     "/compliance/policies|run|Verification",
     "/compliance/policies|run|Remediation",
     "/compliance/policies|policy",
-    "/compliance/remediations|plan"
+    "/compliance/remediations|plan",
+    "/compliance/settings|settings-profile|profiles",
+    "/compliance/settings|settings-profile|inventories"
   ],
   "shots": [
     {
       "file": "01-portal-sidebar.png",
       "label": "portal-sidebar",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/create/templates",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/self-service/catalog",
       "headings": [
-        "Create"
-      ]
+        "Templates"
+      ],
+      "score": {
+        "level": "L0",
+        "levels": [
+          "L0"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "sidebar"
     },
     {
-      "file": "02-tab-Overview.png",
+      "file": "02-tab-object-Object.png",
       "label": "tab__Overview",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
         "Compliance",
         "Compliance overview",
@@ -36,12 +71,37 @@
         "Compliance posture",
         "Compliance trend",
         "Recent runs"
-      ]
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L6",
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Red stat rail",
+          "Orange status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "red-rail",
+          "orange-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/overview"
     },
     {
-      "file": "03-tab-Overview-Posture-grouping-By-profile.png",
+      "file": "03-tab-object-Object-Posture-grouping-By-profile.png",
       "label": "tab__Overview__Posture grouping__By profile",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
         "Compliance",
         "Compliance overview",
@@ -49,12 +109,37 @@
         "Compliance posture",
         "Compliance trend",
         "Recent runs"
-      ]
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L6",
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Red stat rail",
+          "Orange status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "red-rail",
+          "orange-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/overview"
     },
     {
-      "file": "04-tab-Overview-Posture-grouping-By-inventory.png",
+      "file": "04-tab-object-Object-Posture-grouping-By-inventory.png",
       "label": "tab__Overview__Posture grouping__By inventory",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
         "Compliance",
         "Compliance overview",
@@ -62,304 +147,1465 @@
         "Compliance posture",
         "Compliance trend",
         "Recent runs"
-      ]
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L6",
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Red stat rail",
+          "Orange status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "red-rail",
+          "orange-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/overview"
     },
     {
-      "file": "05-tab-Overview-action-Launch-assessment.png",
-      "label": "tab__Overview__action__Launch assessment",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview&localMockFilter=assessment",
-      "headings": [
-        "Run a compliance assessment"
-      ]
-    },
-    {
-      "file": "06-tab-Policies.png",
-      "label": "tab__Policies",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies",
-      "headings": [
-        "Compliance",
-        "Policies"
-      ]
-    },
-    {
-      "file": "07-tab-Baselines.png",
-      "label": "tab__Baselines",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/baselines",
-      "headings": [
-        "Compliance",
-        "Baselines"
-      ]
-    },
-    {
-      "file": "08-tab-Scan-history.png",
-      "label": "tab__Scan history",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/scan-history",
-      "headings": [
-        "Compliance",
-        "Scan history"
-      ]
-    },
-    {
-      "file": "09-tab-Scan-history-action-Launch-a-scan.png",
-      "label": "tab__Scan history__action__Launch a scan",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview&localMockFilter=assessment",
-      "headings": [
-        "Run a compliance assessment"
-      ]
-    },
-    {
-      "file": "10-tab-Remediations.png",
-      "label": "tab__Remediations",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations",
+      "file": "05-tab-object-Object-expanded-row.png",
+      "label": "tab__Overview__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
         "Compliance",
-        "Remediation plans"
-      ]
+        "Compliance overview",
+        "Overall compliance posture",
+        "Compliance posture",
+        "Compliance trend",
+        "Recent runs"
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L6",
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Red stat rail",
+          "Orange status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "red-rail",
+          "orange-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/overview"
     },
     {
-      "file": "11-tab-Remediations-action-Launch-remediation.png",
-      "label": "tab__Remediations__action__Launch remediation",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-remediation?returnTo=%2Fcompliance%2Fremediations%3FplanId%3Dmock-remediation-plan-rhel9&localMockFilter=remediation&profileId=rhel9-cis-l1&inventoryId=production-linux",
-      "headings": [
-        "Create a remediation plan"
-      ]
-    },
-    {
-      "file": "12-tab-Settings.png",
-      "label": "tab__Settings",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings",
-      "headings": [
-        "Compliance",
-        "Profiles"
-      ]
-    },
-    {
-      "file": "13-tab-Settings-Compliance-settings-Profiles.png",
-      "label": "tab__Settings__Compliance settings__Profiles",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings",
-      "headings": [
-        "Compliance",
-        "Profiles"
-      ]
-    },
-    {
-      "file": "14-tab-Settings-Compliance-settings-Inventories.png",
-      "label": "tab__Settings__Compliance settings__Inventories",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/settings?settingsTab=inventories",
+      "file": "06-tab-object-Object.png",
+      "label": "tab__Inventories",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/inventories",
       "headings": [
         "Compliance",
         "Inventories"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L3",
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill"
+        ],
+        "classIds": [
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment"
+        ]
+      },
+      "view": "inventories"
     },
     {
-      "file": "15-family-compliance-policies-run-Assessment.png",
+      "file": "07-tab-object-Object-expanded-row.png",
+      "label": "tab__Inventories__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/inventories",
+      "headings": [
+        "Compliance",
+        "Inventories"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L3",
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill"
+        ],
+        "classIds": [
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment"
+        ]
+      },
+      "view": "inventories"
+    },
+    {
+      "file": "08-tab-object-Object.png",
+      "label": "tab__Policy scopes",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Amber status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "amber-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies"
+    },
+    {
+      "file": "09-tab-object-Object-expanded-row.png",
+      "label": "tab__Policy scopes__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Amber status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "amber-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies"
+    },
+    {
+      "file": "10-tab-object-Object.png",
+      "label": "tab__Scan history",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/scan-history",
+      "headings": [
+        "Compliance",
+        "Scan history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation",
+          "No result"
+        ]
+      },
+      "view": "/compliance/scan-history"
+    },
+    {
+      "file": "11-tab-object-Object-expanded-row.png",
+      "label": "tab__Scan history__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/scan-history",
+      "headings": [
+        "Compliance",
+        "Scan history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Assessment",
+          "Remediation",
+          "No result"
+        ]
+      },
+      "view": "/compliance/scan-history"
+    },
+    {
+      "file": "12-tab-object-Object.png",
+      "label": "tab__Remediation plans",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations",
+      "headings": [
+        "Compliance",
+        "Remediation plans"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification"
+        ]
+      },
+      "view": "/compliance/remediations"
+    },
+    {
+      "file": "13-tab-object-Object-expanded-row.png",
+      "label": "tab__Remediation plans__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations",
+      "headings": [
+        "Compliance",
+        "Remediation plans"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Active"
+        ]
+      },
+      "view": "/compliance/remediations"
+    },
+    {
+      "file": "14-tab-object-Object.png",
+      "label": "tab__Baselines",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/baselines",
+      "headings": [
+        "Compliance",
+        "Baseline management"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Active"
+        ]
+      },
+      "view": "/compliance/baselines"
+    },
+    {
+      "file": "15-tab-object-Object-expanded-row.png",
+      "label": "tab__Baselines__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/baselines",
+      "headings": [
+        "Compliance",
+        "Baseline management"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Active"
+        ]
+      },
+      "view": "/compliance/baselines"
+    },
+    {
+      "file": "16-tab-object-Object.png",
+      "label": "tab__Settings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Profiles"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Amber status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Assessment only"
+        ]
+      },
+      "view": "/compliance/settings"
+    },
+    {
+      "file": "17-tab-object-Object-Compliance-settings-Profiles.png",
+      "label": "tab__Settings__Compliance settings__Profiles",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Profiles"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Amber status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Assessment only"
+        ]
+      },
+      "view": "/compliance/settings"
+    },
+    {
+      "file": "18-tab-object-Object-expanded-row.png",
+      "label": "tab__Settings__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Profiles"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Amber status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Assessment only"
+        ]
+      },
+      "view": "/compliance/settings"
+    },
+    {
+      "file": "19-family-compliance-policies-run-Assessment.png",
       "label": "family__/compliance/policies|run|Assessment",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
+        "Assessment result",
         "Scan details",
         "Scan summary"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Conformant"
+        ]
+      },
+      "view": "/compliance/policies|run|Assessment"
     },
     {
-      "file": "16-family-compliance-policies-run-Assessment-Scan-details-Overview.png",
+      "file": "20-family-compliance-policies-run-Assessment-Scan-details-Overview.png",
       "label": "family__/compliance/policies|run|Assessment__Scan details__Overview",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
+        "Assessment result",
         "Scan details",
         "Scan summary"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Gold stat rail",
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "gold-rail",
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Conformant"
+        ]
+      },
+      "view": "/compliance/policies|run|Assessment"
     },
     {
-      "file": "17-family-compliance-policies-run-Assessment-Scan-details-Findings.png",
+      "file": "21-family-compliance-policies-run-Assessment-Scan-details-Findings.png",
       "label": "family__/compliance/policies|run|Assessment__Scan details__Findings",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=findings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=findings",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
         "Findings"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Conformant",
+          "High",
+          "High disruption",
+          "Breaks AAP connectivity",
+          "Active",
+          "New",
+          "Medium",
+          "Configurable",
+          "Manual only"
+        ]
+      },
+      "view": "/compliance/policies|run|Assessment"
     },
     {
-      "file": "18-family-compliance-policies-filter-policyPostureFilter.png",
+      "file": "22-family-compliance-policies-run-Assessment-expanded-row.png",
+      "label": "family__/compliance/policies|run|Assessment__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=scan-rhel9-stig-002&policyRunType=Assessment&policyRunTab=findings",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG · Staging Linux",
+        "Findings"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Conformant",
+          "High",
+          "High disruption",
+          "Breaks AAP connectivity",
+          "Active",
+          "New",
+          "Medium",
+          "Configurable",
+          "Manual only"
+        ]
+      },
+      "view": "/compliance/policies|run|Assessment"
+    },
+    {
+      "file": "23-family-compliance-policies-filter-policyPostureFilter.png",
       "label": "family__/compliance/policies|filter|policyPostureFilter",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyPostureFilter=Needs%20attention",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyPostureFilter=Needs%20attention",
       "headings": [
         "Compliance",
         "Policies"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill",
+          "Amber status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "orange-status",
+          "amber-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Verification",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies|filter|policyPostureFilter"
     },
     {
-      "file": "19-family-compliance-policies-filter-policyFindingsFilter.png",
+      "file": "24-family-compliance-policies-filter-policyPostureFilter-expanded-row.png",
+      "label": "family__/compliance/policies|filter|policyPostureFilter__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyPostureFilter=Needs%20attention",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill",
+          "Amber status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "orange-status",
+          "amber-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Verification",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies|filter|policyPostureFilter"
+    },
+    {
+      "file": "25-family-compliance-policies-filter-policyFindingsFilter.png",
       "label": "family__/compliance/policies|filter|policyFindingsFilter",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyFindingsFilter=open",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyFindingsFilter=open",
       "headings": [
         "Compliance",
         "Policies"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill",
+          "Amber status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "orange-status",
+          "amber-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Verification",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies|filter|policyFindingsFilter"
     },
     {
-      "file": "20-family-compliance-policies-run-Verification.png",
+      "file": "26-family-compliance-policies-filter-policyFindingsFilter-expanded-row.png",
+      "label": "family__/compliance/policies|filter|policyFindingsFilter__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyFindingsFilter=open",
+      "headings": [
+        "Compliance",
+        "Policies"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Orange status pill",
+          "Amber status pill",
+          "Green status pill"
+        ],
+        "classIds": [
+          "orange-status",
+          "amber-status",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Assessment",
+          "Verification",
+          "Not configured"
+        ]
+      },
+      "view": "/compliance/policies|filter|policyFindingsFilter"
+    },
+    {
+      "file": "27-family-compliance-policies-run-Verification.png",
       "label": "family__/compliance/policies|run|Verification",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
-        "Scan result comparison",
+        "Verification result",
         "Changed findings"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Red stat rail",
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "red-rail",
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Conformant",
+          "Unchanged"
+        ]
+      },
+      "view": "/compliance/policies|run|Verification"
     },
     {
-      "file": "21-family-compliance-policies-run-Verification-Scan-details-Overview.png",
+      "file": "28-family-compliance-policies-run-Verification-Scan-details-Overview.png",
       "label": "family__/compliance/policies|run|Verification__Scan details__Overview",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=overview&policySourceScanId=scan-rhel9-stig-002&runStatus=Completed&runResult=Meets+requirements",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
-        "Scan result comparison",
+        "Verification result",
         "Changed findings"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Red stat rail",
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "red-rail",
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Conformant",
+          "Unchanged"
+        ]
+      },
+      "view": "/compliance/policies|run|Verification"
     },
     {
-      "file": "22-family-compliance-policies-run-Verification-Scan-details-Findings.png",
+      "file": "29-family-compliance-policies-run-Verification-Scan-details-Findings.png",
       "label": "family__/compliance/policies|run|Verification__Scan details__Findings",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
         "Evaluated controls"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Conformant",
+          "High",
+          "High disruption",
+          "Breaks AAP connectivity",
+          "Medium",
+          "Configurable",
+          "Manual only"
+        ]
+      },
+      "view": "/compliance/policies|run|Verification"
     },
     {
-      "file": "23-family-compliance-policies-run-Verification-dialog-Replace-baseline.png",
-      "label": "family__/compliance/policies|run|Verification__dialog__Replace baseline",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
+      "file": "30-family-compliance-policies-run-Verification-expanded-row.png",
+      "label": "family__/compliance/policies|run|Verification__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-stig&policyInventoryId=staging-linux&policyRunId=mock-verification-run-stig-tailored&policyRunType=Verification&policyRunTab=findings",
       "headings": [
         "Compliance",
         "RHEL 9 DISA STIG · Staging Linux",
-        "Evaluated controls",
-        "Replace baseline?"
-      ]
+        "Evaluated controls"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Conformant",
+          "High",
+          "High disruption",
+          "Breaks AAP connectivity",
+          "Medium",
+          "Configurable",
+          "Manual only"
+        ]
+      },
+      "view": "/compliance/policies|run|Verification"
     },
     {
-      "file": "24-family-compliance-policies-run-Remediation.png",
+      "file": "31-family-compliance-policies-run-Remediation.png",
       "label": "family__/compliance/policies|run|Remediation",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyRunId=mock-remediation-run-rhel9&policyRunType=Remediation&policyRunTab=overview&policySourceScanId=scan-rhel9-cis-l1-001&runStatus=Completed&runResult=Applied+successfully",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyRunId=mock-remediation-run-rhel9&policyRunType=Remediation&policyRunTab=overview&policySourceScanId=scan-rhel9-cis-l1-001&runStatus=Completed&runResult=Applied+successfully",
       "headings": [
         "Compliance",
         "RHEL 9 CIS Level 1 · Production Linux",
+        "Remediation result",
         "Remediation summary",
         "Run details",
+        "Remediation activity",
         "Host progress",
         "Remediation activity"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Remediation",
+          "Applied"
+        ]
+      },
+      "view": "/compliance/policies|run|Remediation"
     },
     {
-      "file": "25-family-compliance-policies-run-Remediation-action-Run-verification-scan.png",
-      "label": "family__/compliance/policies|run|Remediation__action__Run verification scan",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-verification?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview%26policyProfileId%3Drhel9-cis-l1%26policyInventoryId%3Dproduction-linux&localMockFilter=verification&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "file": "32-family-compliance-policies-run-Remediation-expanded-row.png",
+      "label": "family__/compliance/policies|run|Remediation__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyRunId=mock-remediation-run-rhel9&policyRunType=Remediation&policyRunTab=overview&policySourceScanId=scan-rhel9-cis-l1-001&runStatus=Completed&runResult=Applied+successfully",
       "headings": [
-        "Run a verification scan"
-      ]
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Remediation result",
+        "Remediation summary",
+        "Run details",
+        "Remediation activity",
+        "Host progress",
+        "Remediation activity"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Remediation",
+          "Applied"
+        ]
+      },
+      "view": "/compliance/policies|run|Remediation"
     },
     {
-      "file": "26-family-compliance-policies-policy.png",
+      "file": "33-family-compliance-policies-policy.png",
       "label": "family__/compliance/policies|policy",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 CIS Level 1 · Production Linux",
         "Current compliance posture",
         "Policy scope and execution",
-        "Baseline",
+        "Active baseline",
         "Runs"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Red stat rail",
+          "Green status pill",
+          "Amber status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "red-rail",
+          "green-status",
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Verification"
+        ]
+      },
+      "view": "/compliance/policies|policy"
     },
     {
-      "file": "27-family-compliance-policies-policy-Policy-detail-sections-Overview.png",
+      "file": "34-family-compliance-policies-policy-Policy-detail-sections-Overview.png",
       "label": "family__/compliance/policies|policy__Policy detail sections__Overview",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 CIS Level 1 · Production Linux",
         "Current compliance posture",
         "Policy scope and execution",
-        "Baseline",
+        "Active baseline",
         "Runs"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green stat rail",
+          "Red stat rail",
+          "Green status pill",
+          "Amber status pill"
+        ],
+        "classIds": [
+          "green-rail",
+          "red-rail",
+          "green-status",
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Verification"
+        ]
+      },
+      "view": "/compliance/policies|policy"
     },
     {
-      "file": "28-family-compliance-policies-policy-Policy-detail-sections-Runs.png",
+      "file": "35-family-compliance-policies-policy-Policy-detail-sections-Runs.png",
       "label": "family__/compliance/policies|policy__Policy detail sections__Runs",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 CIS Level 1 · Production Linux",
         "Runs"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill",
+          "Orange status pill"
+        ],
+        "classIds": [
+          "green-status",
+          "orange-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Remediation",
+          "Assessment",
+          "Conformant"
+        ]
+      },
+      "view": "/compliance/policies|policy"
     },
     {
-      "file": "29-family-compliance-policies-policy-Policy-detail-sections-Baseline.png",
+      "file": "36-family-compliance-policies-policy-Policy-detail-sections-Baseline.png",
       "label": "family__/compliance/policies|policy__Policy detail sections__Baseline",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
       "headings": [
         "Compliance",
         "RHEL 9 CIS Level 1 · Production Linux",
         "Baseline details",
         "Baseline definition and differences",
         "Version history"
-      ]
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Configurable"
+        ]
+      },
+      "view": "/compliance/policies|policy"
     },
     {
-      "file": "30-family-compliance-policies-policy-action-Launch-assessment.png",
-      "label": "family__/compliance/policies|policy__action__Launch assessment",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-assessment?returnTo=%2Fcompliance%2Fpolicies%3FpolicyDetailTab%3Doverview%26policyProfileId%3Drhel9-cis-l1%26policyInventoryId%3Dproduction-linux&localMockFilter=assessment&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "file": "37-family-compliance-policies-policy-expanded-row.png",
+      "label": "family__/compliance/policies|policy__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies?policyProfileId=rhel9-cis-l1&policyInventoryId=production-linux&policyDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 · Production Linux",
+        "Baseline details",
+        "Baseline definition and differences",
+        "Version history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Configurable"
+        ]
+      },
+      "view": "/compliance/policies|policy"
+    },
+    {
+      "file": "38-family-compliance-remediations-plan.png",
+      "label": "family__/compliance/remediations|plan",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Plan details",
+        "Selected findings"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Completed",
+          "Verification"
+        ]
+      },
+      "view": "/compliance/remediations|plan"
+    },
+    {
+      "file": "39-family-compliance-remediations-plan-Remediation-plan-details-Details.png",
+      "label": "family__/compliance/remediations|plan__Remediation plan details__Details",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Plan details",
+        "Selected findings"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Amber status pill"
+        ],
+        "classIds": [
+          "amber-status"
+        ],
+        "ignoredLabels": [
+          "Completed",
+          "Verification"
+        ]
+      },
+      "view": "/compliance/remediations|plan"
+    },
+    {
+      "file": "40-family-compliance-remediations-plan-Remediation-plan-details-Run-history.png",
+      "label": "family__/compliance/remediations|plan__Remediation plan details__Run history",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Run history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/remediations|plan"
+    },
+    {
+      "file": "41-family-compliance-remediations-plan-expanded-row.png",
+      "label": "family__/compliance/remediations|plan__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "headings": [
+        "Compliance",
+        "RHEL 9 CIS Level 1 hardening",
+        "Run history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": [
+          "Verification",
+          "Remediation"
+        ]
+      },
+      "view": "/compliance/remediations|plan"
+    },
+    {
+      "file": "42-family-compliance-settings-settings-profile-profiles.png",
+      "label": "family__/compliance/settings|settings-profile|profiles",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Setup summary",
+        "Profile configuration",
+        "Standard version history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|profiles"
+    },
+    {
+      "file": "43-family-compliance-settings-settings-profile-profiles-Compliance-profile-details-Overview.png",
+      "label": "family__/compliance/settings|settings-profile|profiles__Compliance profile details__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Setup summary",
+        "Profile configuration",
+        "Standard version history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|profiles"
+    },
+    {
+      "file": "44-family-compliance-settings-settings-profile-profiles-Compliance-profile-details-Controls.png",
+      "label": "family__/compliance/settings|settings-profile|profiles__Compliance profile details__Controls",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=controls",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Controls (5)"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": [
+          "Configurable"
+        ]
+      },
+      "view": "/compliance/settings|settings-profile|controls"
+    },
+    {
+      "file": "45-family-compliance-settings-settings-profile-profiles-Compliance-profile-details-Inventory-scope.png",
+      "label": "family__/compliance/settings|settings-profile|profiles__Compliance profile details__Inventory scope",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=inventories",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Inventory scope"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|inventories"
+    },
+    {
+      "file": "46-family-compliance-settings-settings-profile-profiles-expanded-row.png",
+      "label": "family__/compliance/settings|settings-profile|profiles__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=inventories",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Inventory scope"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|inventories"
+    },
+    {
+      "file": "47-family-compliance-settings-settings-profile-inventories.png",
+      "label": "family__/compliance/settings|settings-profile|inventories",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=inventories",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Inventory scope"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|inventories"
+    },
+    {
+      "file": "48-family-compliance-settings-settings-profile-inventories-Compliance-profile-details-Overview.png",
+      "label": "family__/compliance/settings|settings-profile|inventories__Compliance profile details__Overview",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=overview",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Setup summary",
+        "Profile configuration",
+        "Standard version history"
+      ],
+      "score": {
+        "level": "L5",
+        "levels": [
+          "L5"
+        ],
+        "classes": [
+          "Green status pill"
+        ],
+        "classIds": [
+          "green-status"
+        ],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|overview"
+    },
+    {
+      "file": "49-family-compliance-settings-settings-profile-inventories-Compliance-profile-details-Controls.png",
+      "label": "family__/compliance/settings|settings-profile|inventories__Compliance profile details__Controls",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=controls",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Controls (5)"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": [
+          "Configurable"
+        ]
+      },
+      "view": "/compliance/settings|settings-profile|controls"
+    },
+    {
+      "file": "50-family-compliance-settings-settings-profile-inventories-Compliance-profile-details-Inventory-scope.png",
+      "label": "family__/compliance/settings|settings-profile|inventories__Compliance profile details__Inventory scope",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=inventories",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Inventory scope"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|inventories"
+    },
+    {
+      "file": "51-family-compliance-settings-settings-profile-inventories-expanded-row.png",
+      "label": "family__/compliance/settings|settings-profile|inventories__expanded-row",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings?settingsTab=profiles&profileId=rhel9-stig&profileDetailTab=inventories",
+      "headings": [
+        "Compliance",
+        "RHEL 9 DISA STIG",
+        "Inventory scope"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "/compliance/settings|settings-profile|inventories"
+    },
+    {
+      "file": "52-launch-assessment.png",
+      "label": "launch-assessment",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/self-service/create/templates/default/compliance-assessment?localMockFilter=assessment&flowVariant=embedded",
       "headings": [
         "Run a compliance assessment"
-      ]
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L3",
+          "L6"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "launch:assessment"
     },
     {
-      "file": "31-family-compliance-remediations-plan.png",
-      "label": "family__/compliance/remediations|plan",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
+      "file": "53-launch-verification.png",
+      "label": "launch-verification",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/self-service/create/templates/default/compliance-verification?localMockFilter=verification&flowVariant=embedded",
       "headings": [
-        "Compliance",
-        "RHEL 9 CIS Level 1 hardening",
-        "Plan details",
-        "Selected findings"
-      ]
+        "Run a verification scan"
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L3",
+          "L6"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "launch:verification"
     },
     {
-      "file": "32-family-compliance-remediations-plan-Remediation-plan-details-Details.png",
-      "label": "family__/compliance/remediations|plan__Remediation plan details__Details",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
-      "headings": [
-        "Compliance",
-        "RHEL 9 CIS Level 1 hardening",
-        "Plan details",
-        "Selected findings"
-      ]
-    },
-    {
-      "file": "33-family-compliance-remediations-plan-Remediation-plan-details-Activity.png",
-      "label": "family__/compliance/remediations|plan__Remediation plan details__Activity",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/compliance/remediations?planId=mock-remediation-plan-rhel9",
-      "headings": [
-        "Compliance",
-        "RHEL 9 CIS Level 1 hardening",
-        "Execution history"
-      ]
-    },
-    {
-      "file": "34-family-compliance-remediations-plan-action-Launch-remediation.png",
-      "label": "family__/compliance/remediations|plan__action__Launch remediation",
-      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-v2/self-service/create/templates/default/compliance-remediation?returnTo=%2Fcompliance%2Fremediations%3FplanId%3Dmock-remediation-plan-rhel9&localMockFilter=remediation&profileId=rhel9-cis-l1&inventoryId=production-linux",
+      "file": "54-launch-remediation.png",
+      "label": "launch-remediation",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/self-service/create/templates/default/compliance-remediation?localMockFilter=remediation&flowVariant=embedded",
       "headings": [
         "Create a remediation plan"
-      ]
+      ],
+      "score": {
+        "level": "L6",
+        "levels": [
+          "L3",
+          "L6"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "launch:remediation"
+    },
+    {
+      "file": "55-connect-a-profile.png",
+      "label": "connect-a-profile",
+      "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
+      "headings": [
+        "Compliance",
+        "Choose an available compliance profile",
+        "Windows Server 2022 CIS",
+        "RHEL 9 CIS Level 1 Cloud"
+      ],
+      "score": {
+        "level": "L4",
+        "levels": [
+          "L4"
+        ],
+        "classes": [],
+        "classIds": [],
+        "ignoredLabels": []
+      },
+      "view": "connect"
     }
   ]
 }

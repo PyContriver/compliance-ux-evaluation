@@ -10,17 +10,23 @@
  * (policy, assessment, verification, remediation run, plan, profile).
  * Action buttons that open a dialog or menu are captured and dismissed.
  *
- * Screenshots land in ./snapshots. A manifest of what was captured is
- * written to ./manifest.json for the BUI cost evaluation.
+ * Screenshots land in ./snapshots. Each shot is scored with rubric.mjs,
+ * the same L0–L6 rules as result-report.md. The score is stored on the
+ * shot in ./manifest.json.
  *
  *   npm install
  *   npx playwright install chromium
  *   npm run evaluate
+ *
+ * Score the URLs already listed in manifest.json without replacing screenshots:
+ *   node evaluate.mjs --score-only
  */
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { classify, inspectPage, kindFrom, summarize } from './rubric.mjs';
+import { writeReport } from './reportHtml.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const snapDir = path.join(root, 'snapshots');
@@ -49,9 +55,13 @@ if (complianceAt >= 0) {
   base = base.slice(0, complianceAt);
 }
 
+const scoreOnly = process.argv.includes('--score-only');
+
 fs.mkdirSync(snapDir, { recursive: true });
-for (const file of fs.readdirSync(snapDir)) {
-  if (file.endsWith('.png')) fs.unlinkSync(path.join(snapDir, file));
+if (!scoreOnly) {
+  for (const file of fs.readdirSync(snapDir)) {
+    if (file.endsWith('.png')) fs.unlinkSync(path.join(snapDir, file));
+  }
 }
 
 const shots = [];
@@ -104,6 +114,18 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(20000);
 page.on('download', download => download.cancel().catch(() => {}));
 
+async function scoreCurrentPage(label) {
+  const inspection = await page.evaluate(inspectPage).catch(() => ({
+    headings: [],
+    rails: [],
+    pills: [],
+    purpleBanner: false,
+    hasChart: false,
+  }));
+  const kind = kindFrom({ url: page.url(), label, headings: inspection.headings });
+  return classify({ ...inspection, kind });
+}
+
 async function shoot(label) {
   await page.waitForTimeout(350);
   const index = String(shots.length + 1).padStart(2, '0');
@@ -116,9 +138,12 @@ async function shoot(label) {
         .slice(0, 8),
     )
     .catch(() => []);
-  await page.screenshot({ path: path.join(snapDir, file), fullPage: true });
-  shots.push({ file, label, url: page.url(), headings });
-  console.log(file, page.url());
+  const score = await scoreCurrentPage(label);
+  if (!scoreOnly) {
+    await page.screenshot({ path: path.join(snapDir, file), fullPage: true });
+  }
+  shots.push({ file: scoreOnly ? null : file, label, url: page.url(), headings, score });
+  console.log(score.level, score.classes.join(', ') || '(no custom class)', file, page.url());
 }
 
 async function waitForCompliance() {
@@ -139,7 +164,7 @@ async function clickNestedTabs(trail) {
     const lists = await page.locator('[role="tablist"]').all();
     for (const list of lists) {
       const aria = (await list.getAttribute('aria-label')) || 'tabs';
-      if (aria === 'Toolbar tabs') continue;
+      if (aria === 'Toolbar tabs' || aria === 'Compliance') continue;
       const tabs = await list.getByRole('tab').all();
       for (const tab of tabs) {
         const name = ((await tab.innerText()) || '').trim().split('\n')[0];
@@ -194,7 +219,12 @@ async function captureActions(trail) {
     const dialog = page.getByRole('dialog').first();
     const menu = page.getByRole('menu').or(page.getByRole('listbox')).first();
     if (page.url() !== before) {
-      await waitForCompliance();
+      if (/self-service\/create/.test(page.url())) {
+        await page.locator('h1, h2').first().waitFor({ timeout: 15000 }).catch(() => {});
+        await page.waitForTimeout(600);
+      } else {
+        await waitForCompliance();
+      }
       await shoot(`${trail}__action__${name}`);
       await page.goto(before, { waitUntil: 'commit', timeout: 30000 });
       await waitForCompliance();
@@ -227,6 +257,7 @@ function collectLinks() {
   );
 }
 
+async function captureCompliance() {
 await page.goto(base, { waitUntil: 'commit', timeout: 30000 }).catch(async () => {
   await page.goto(`${base}/compliance/overview`, { waitUntil: 'commit', timeout: 30000 });
 });
@@ -242,23 +273,44 @@ if (sidebarReady) {
   await page.goto(base + startPath, { waitUntil: 'commit', timeout: 30000 });
 }
 await waitForCompliance();
-if (!(await page.getByRole('tab', { name: 'Policies' }).first().isVisible().catch(() => false))) {
+if (!(await page.getByRole('tab', { name: 'Overview', exact: true }).first().isVisible().catch(() => false))) {
   await page.goto(`${base}/compliance/overview`, { waitUntil: 'commit', timeout: 30000 });
   await waitForCompliance();
 }
 
-const toolbar = ['Overview', 'Policies', 'Baselines', 'Scan history', 'Remediations', 'Settings'];
+const tabLocator = page.locator('[role="tablist"][aria-label="Compliance"] [role="tab"]');
+await tabLocator.first().waitFor({ timeout: 20000 }).catch(() => {});
+let toolbar = await tabLocator
+  .evaluateAll(els =>
+    els
+      .map(el => ({
+        name: (el.innerText || '').trim().split('\n')[0],
+        href: el.getAttribute('href') || '',
+      }))
+      .filter(tab => tab.name && tab.href),
+  )
+  .catch(() => []);
+if (!toolbar.length) {
+  toolbar = [
+    ['Overview', '/compliance/overview'],
+    ['Inventories', '/compliance/inventories'],
+    ['Policy scopes', '/compliance/policies'],
+    ['Scan history', '/compliance/scan-history'],
+    ['Remediation plans', '/compliance/remediations'],
+    ['Baselines', '/compliance/baselines'],
+    ['Settings', '/compliance/settings'],
+  ].map(([name, path]) => ({ name, href: path }));
+}
 const families = new Map();
 
 for (const tab of toolbar) {
   try {
-    const link = page
-      .getByRole('tablist', { name: 'Toolbar tabs' })
-      .getByRole('tab', { name: tab, exact: true });
-    await link.click();
+    await page.keyboard.press('Escape').catch(() => {});
+    const target = new URL(tab.href, `${base}/`).href;
+    await page.goto(target, { waitUntil: 'commit', timeout: 30000 });
     await waitForCompliance();
     await page.waitForTimeout(500);
-    await shoot(`tab__${tab}`);
+    await shoot(`tab__${tab.name}`);
     await clickNestedTabs(`tab__${tab}`);
     await captureExpandedRow(`tab__${tab}`);
     for (const href of await collectLinks()) {
@@ -299,18 +351,123 @@ for (const [key, href] of families) {
   }
 }
 
-fs.writeFileSync(
-  path.join(root, 'manifest.json'),
-  JSON.stringify(
-    {
-      base,
-      capturedAt: new Date().toISOString(),
-      families: [...families.keys()],
-      shots,
-    },
-    null,
-    2,
-  ),
-);
-console.log(`captured ${shots.length} screenshots`);
+  const launches = [
+    ['launch-assessment', '/self-service/create/templates/default/compliance-assessment?localMockFilter=assessment&flowVariant=embedded'],
+    ['launch-verification', '/self-service/create/templates/default/compliance-verification?localMockFilter=verification&flowVariant=embedded'],
+    ['launch-remediation', '/self-service/create/templates/default/compliance-remediation?localMockFilter=remediation&flowVariant=embedded'],
+  ];
+  for (const [label, path] of launches) {
+    try {
+      await page.goto(`${base}${path}`, { waitUntil: 'commit', timeout: 30000 });
+      const ready = await page
+        .getByText(/compliance profile/i)
+        .first()
+        .waitFor({ timeout: 12000 })
+        .then(() => true)
+        .catch(() => false);
+      if (!ready) {
+        console.error('FAIL launch', label);
+        continue;
+      }
+      await page.waitForTimeout(500);
+      await shoot(label);
+    } catch (error) {
+      console.error('FAIL launch', label, error.message);
+    }
+  }
+
+  try {
+    await page.goto(`${base}/compliance/settings`, { waitUntil: 'commit', timeout: 30000 });
+    await page.getByRole('heading', { name: 'Profiles' }).waitFor({ timeout: 15000 });
+    const connect = page
+      .getByRole('button', { name: /Connect a profile/ })
+      .or(page.getByRole('link', { name: /Connect a profile/ }));
+    if (await connect.first().isVisible().catch(() => false)) {
+      await connect.first().click();
+      await page
+        .getByText('Choose an available compliance profile')
+        .first()
+        .waitFor({ timeout: 8000 })
+        .catch(() => {});
+      await page.waitForTimeout(400);
+      await shoot('connect-a-profile');
+    }
+  } catch (error) {
+    console.error('FAIL connect', error.message);
+  }
+
+  return families;
+}
+
+function viewKey(shot) {
+  const kind = kindFrom({ url: shot.url || '', label: shot.label || '', headings: shot.headings || [] });
+  if (kind === 'sidebar') return 'sidebar';
+  if (kind === 'launch') {
+    const template = String(shot.url).match(/compliance-(assessment|verification|remediation)/);
+    return `launch:${template ? template[1] : shot.label}`;
+  }
+  if (kind === 'inventories') return 'inventories';
+  if (kind === 'connect') return 'connect';
+  return family(shot.url || '') || shot.label;
+}
+
+function writeManifest(manifestFamilies, capturedAt) {
+  for (const shot of shots) shot.view = viewKey(shot);
+  const summary = summarize(shots);
+  fs.writeFileSync(
+    path.join(root, 'manifest.json'),
+    JSON.stringify(
+      {
+        base,
+        capturedAt: capturedAt || new Date().toISOString(),
+        scoredAt: new Date().toISOString(),
+        summary,
+        families: manifestFamilies,
+        shots,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(`classes ${summary.classCount}: ${summary.classes.join(', ') || 'none'}`);
+  console.log(
+    Object.entries(summary.counts)
+      .map(([level, count]) => `${level} ${count}`)
+      .join(', '),
+  );
+  console.log(`${shots.length} shots, ${summary.views} views`);
+  const report = writeReport(root, {
+    base,
+    capturedAt: capturedAt || new Date().toISOString(),
+    summary,
+    shots,
+  });
+  console.log(`wrote ${report}`);
+}
+
+if (scoreOnly) {
+  const existing = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+  for (const shot of existing.shots || []) {
+    if (!shot.url) {
+      shots.push(shot);
+      continue;
+    }
+    try {
+      await page.goto(shot.url, { waitUntil: 'commit', timeout: 30000 });
+      await page.locator('h1, h2').first().waitFor({ timeout: 20000 }).catch(() => {});
+      await page.waitForTimeout(500);
+      const score = await scoreCurrentPage(shot.label || '');
+      shots.push({ ...shot, headings: shot.headings, score });
+      console.log(score.level, (score.classes || []).join(', ') || '(no custom class)', shot.label);
+    } catch (error) {
+      console.error('FAIL score', shot.label, error.message);
+      shots.push({ ...shot, error: error.message });
+    }
+  }
+  writeManifest(existing.families || [], existing.capturedAt);
+} else {
+  const families = await captureCompliance();
+  writeManifest([...families.keys()]);
+}
+
 await browser.close();
