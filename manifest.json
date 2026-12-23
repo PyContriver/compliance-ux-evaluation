@@ -1,7 +1,7 @@
 {
   "base": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh",
-  "capturedAt": "2026-12-17T10:51:48.915Z",
-  "scoredAt": "2026-12-17T10:52:56.205Z",
+  "capturedAt": "2026-12-23T07:41:08.175Z",
+  "scoredAt": "2026-12-23T07:41:08.175Z",
   "summary": {
     "classCount": 6,
     "classes": [
@@ -61,7 +61,7 @@
       "view": "sidebar"
     },
     {
-      "file": "02-tab-object-Object.png",
+      "file": "02-tab-Overview.png",
       "label": "tab__Overview",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
@@ -99,7 +99,7 @@
       "view": "/compliance/overview"
     },
     {
-      "file": "03-tab-object-Object-Posture-grouping-By-profile.png",
+      "file": "03-tab-Overview-Posture-grouping-By-profile.png",
       "label": "tab__Overview__Posture grouping__By profile",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
@@ -137,7 +137,7 @@
       "view": "/compliance/overview"
     },
     {
-      "file": "04-tab-object-Object-Posture-grouping-By-inventory.png",
+      "file": "04-tab-Overview-Posture-grouping-By-inventory.png",
       "label": "tab__Overview__Posture grouping__By inventory",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
@@ -175,7 +175,7 @@
       "view": "/compliance/overview"
     },
     {
-      "file": "05-tab-object-Object-expanded-row.png",
+      "file": "05-tab-Overview-expanded-row.png",
       "label": "tab__Overview__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/overview",
       "headings": [
@@ -213,7 +213,7 @@
       "view": "/compliance/overview"
     },
     {
-      "file": "06-tab-object-Object.png",
+      "file": "06-tab-Inventories.png",
       "label": "tab__Inventories",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/inventories",
       "headings": [
@@ -239,7 +239,7 @@
       "view": "inventories"
     },
     {
-      "file": "07-tab-object-Object-expanded-row.png",
+      "file": "07-tab-Inventories-expanded-row.png",
       "label": "tab__Inventories__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/inventories",
       "headings": [
@@ -265,7 +265,7 @@
       "view": "inventories"
     },
     {
-      "file": "08-tab-object-Object.png",
+      "file": "08-tab-Policy-scopes.png",
       "label": "tab__Policy scopes",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies",
       "headings": [
@@ -290,13 +290,14 @@
         "ignoredLabels": [
           "Verification",
           "Assessment",
+          "No result",
           "Not configured"
         ]
       },
       "view": "/compliance/policies"
     },
     {
-      "file": "09-tab-object-Object-expanded-row.png",
+      "file": "09-tab-Policy-scopes-expanded-row.png",
       "label": "tab__Policy scopes__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/policies",
       "headings": [
@@ -321,13 +322,14 @@
         "ignoredLabels": [
           "Verification",
           "Assessment",
+          "No result",
           "Not configured"
         ]
       },
       "view": "/compliance/policies"
     },
     {
-      "file": "10-tab-object-Object.png",
+      "file": "10-tab-Scan-history.png",
       "label": "tab__Scan history",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/scan-history",
       "headings": [
@@ -357,7 +359,7 @@
       "view": "/compliance/scan-history"
     },
     {
-      "file": "11-tab-object-Object-expanded-row.png",
+      "file": "11-tab-Scan-history-expanded-row.png",
       "label": "tab__Scan history__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/scan-history",
       "headings": [
@@ -387,7 +389,7 @@
       "view": "/compliance/scan-history"
     },
     {
-      "file": "12-tab-object-Object.png",
+      "file": "12-tab-Remediation-plans.png",
       "label": "tab__Remediation plans",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations",
       "headings": [
@@ -414,7 +416,7 @@
       "view": "/compliance/remediations"
     },
     {
-      "file": "13-tab-object-Object-expanded-row.png",
+      "file": "13-tab-Remediation-plans-expanded-row.png",
       "label": "tab__Remediation plans__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/remediations",
       "headings": [
@@ -442,7 +444,7 @@
       "view": "/compliance/remediations"
     },
     {
-      "file": "14-tab-object-Object.png",
+      "file": "14-tab-Baselines.png",
       "label": "tab__Baselines",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/baselines",
       "headings": [
@@ -467,7 +469,7 @@
       "view": "/compliance/baselines"
     },
     {
-      "file": "15-tab-object-Object-expanded-row.png",
+      "file": "15-tab-Baselines-expanded-row.png",
       "label": "tab__Baselines__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/baselines",
       "headings": [
@@ -492,7 +494,7 @@
       "view": "/compliance/baselines"
     },
     {
-      "file": "16-tab-object-Object.png",
+      "file": "16-tab-Settings.png",
       "label": "tab__Settings",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
       "headings": [
@@ -519,7 +521,7 @@
       "view": "/compliance/settings"
     },
     {
-      "file": "17-tab-object-Object-Compliance-settings-Profiles.png",
+      "file": "17-tab-Settings-Compliance-settings-Profiles.png",
       "label": "tab__Settings__Compliance settings__Profiles",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
       "headings": [
@@ -546,7 +548,7 @@
       "view": "/compliance/settings"
     },
     {
-      "file": "18-tab-object-Object-expanded-row.png",
+      "file": "18-tab-Settings-expanded-row.png",
       "label": "tab__Settings__expanded-row",
       "url": "https://portal-clone-9fd7f3.pages.redhat.com/branch-prototype-compliance-dashboard-rhdh/compliance/settings",
       "headings": [
@@ -727,18 +729,16 @@
         ],
         "classes": [
           "Orange status pill",
-          "Amber status pill",
-          "Green status pill"
+          "Amber status pill"
         ],
         "classIds": [
           "orange-status",
-          "amber-status",
-          "green-status"
+          "amber-status"
         ],
         "ignoredLabels": [
           "Assessment",
-          "Verification",
-          "Not configured"
+          "Not configured",
+          "Verification"
         ]
       },
       "view": "/compliance/policies|filter|policyPostureFilter"
@@ -758,18 +758,16 @@
         ],
         "classes": [
           "Orange status pill",
-          "Amber status pill",
-          "Green status pill"
+          "Amber status pill"
         ],
         "classIds": [
           "orange-status",
-          "amber-status",
-          "green-status"
+          "amber-status"
         ],
         "ignoredLabels": [
           "Assessment",
-          "Verification",
-          "Not configured"
+          "Not configured",
+          "Verification"
         ]
       },
       "view": "/compliance/policies|filter|policyPostureFilter"
@@ -789,18 +787,16 @@
         ],
         "classes": [
           "Orange status pill",
-          "Amber status pill",
-          "Green status pill"
+          "Amber status pill"
         ],
         "classIds": [
           "orange-status",
-          "amber-status",
-          "green-status"
+          "amber-status"
         ],
         "ignoredLabels": [
           "Assessment",
-          "Verification",
-          "Not configured"
+          "Not configured",
+          "Verification"
         ]
       },
       "view": "/compliance/policies|filter|policyFindingsFilter"
@@ -820,18 +816,16 @@
         ],
         "classes": [
           "Orange status pill",
-          "Amber status pill",
-          "Green status pill"
+          "Amber status pill"
         ],
         "classIds": [
           "orange-status",
-          "amber-status",
-          "green-status"
+          "amber-status"
         ],
         "ignoredLabels": [
           "Assessment",
-          "Verification",
-          "Not configured"
+          "Not configured",
+          "Verification"
         ]
       },
       "view": "/compliance/policies|filter|policyFindingsFilter"
@@ -854,18 +848,18 @@
         "classes": [
           "Green stat rail",
           "Red stat rail",
-          "Green status pill",
-          "Orange status pill"
+          "Green status pill"
         ],
         "classIds": [
           "green-rail",
           "red-rail",
-          "green-status",
-          "orange-status"
+          "green-status"
         ],
         "ignoredLabels": [
           "Verification",
           "Conformant",
+          "Needs attention",
+          "Fixed",
           "Unchanged"
         ]
       },
@@ -889,18 +883,18 @@
         "classes": [
           "Green stat rail",
           "Red stat rail",
-          "Green status pill",
-          "Orange status pill"
+          "Green status pill"
         ],
         "classIds": [
           "green-rail",
           "red-rail",
-          "green-status",
-          "orange-status"
+          "green-status"
         ],
         "ignoredLabels": [
           "Verification",
           "Conformant",
+          "Needs attention",
+          "Fixed",
           "Unchanged"
         ]
       },

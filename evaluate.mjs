@@ -311,13 +311,13 @@ for (const tab of toolbar) {
     await waitForCompliance();
     await page.waitForTimeout(500);
     await shoot(`tab__${tab.name}`);
-    await clickNestedTabs(`tab__${tab}`);
-    await captureExpandedRow(`tab__${tab}`);
+    await clickNestedTabs(`tab__${tab.name}`);
+    await captureExpandedRow(`tab__${tab.name}`);
     for (const href of await collectLinks()) {
       const key = family(href);
       if (key && !families.has(key)) families.set(key, href);
     }
-    await captureActions(`tab__${tab}`);
+    await captureActions(`tab__${tab.name}`);
   } catch (error) {
     console.error('FAIL tab', tab, error.message);
     shots.push({ file: null, label: `tab__${tab}`, url: page.url(), error: error.message });
@@ -378,10 +378,10 @@ for (const [key, href] of families) {
 
   try {
     await page.goto(`${base}/compliance/settings`, { waitUntil: 'commit', timeout: 30000 });
-    await page.getByRole('heading', { name: 'Profiles' }).waitFor({ timeout: 15000 });
     const connect = page
       .getByRole('button', { name: /Connect a profile/ })
       .or(page.getByRole('link', { name: /Connect a profile/ }));
+    await connect.first().waitFor({ timeout: 20000 });
     if (await connect.first().isVisible().catch(() => false)) {
       await connect.first().click();
       await page
